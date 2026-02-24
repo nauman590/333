@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oakwood Residences - Left Side Menu Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; background: #f1f5f9; }
+
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background-color: #1A1F2E;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 20px 16px 20px;
+    }
+
+    .logo-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg { width: 36px; height: 36px; }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .logo-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.2px;
+    }
+
+    .logo-subtitle {
+      font-size: 12px;
+      font-weight: 400;
+      color: #94A3B8;
+      letter-spacing: 0.2px;
+    }
+
+    .sidebar-search {
+      margin: 4px 16px 8px 16px;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748B;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      background-color: #252B3B;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #94A3B8;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .search-input::placeholder { color: #64748B; }
+    .search-input:focus { border-color: #16A34A; }
+
+    .sidebar-nav { flex: 1; padding: 8px 0; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 400;
+      color: #94A3B8;
+      transition: all 0.2s ease;
+      position: relative;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #CBD5E1;
+    }
+
+    .nav-item.active {
+      background-color: rgba(22, 163, 74, 0.1);
+      color: #FFFFFF;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      background-color: #16A34A;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .nav-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-icon { color: #16A34A; }
+    .nav-label { white-space: nowrap; }
+
+    .sidebar-divider {
+      height: 1px;
+      background-color: #334155;
+      margin: 4px 16px;
+    }
+
+    .sidebar-bottom { padding: 4px 0; }
+
+    .sidebar-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 20px;
+      border-top: 1px solid #334155;
+      margin-top: 4px;
+    }
+
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #16A34A, #22C55E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-avatar span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .profile-role {
+      font-size: 11px;
+      font-weight: 400;
+      color: #64748B;
+    }
+
+    .profile-menu-btn {
+      background: none;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .profile-menu-btn:hover {
+      color: #94A3B8;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background-color: #334155; border-radius: 4px; }
+
+    .main-content {
+      margin-left: 260px;
+      padding: 40px;
+      min-height: 100vh;
+    }
+
+    .main-content h1 { color: #1e293b; font-size: 24px; }
+    .main-content p { color: #64748b; margin-top: 8px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="8" fill="#16A34A"/>
+          <path d="M9 26V14l9-6.5 9 6.5v12H9z" fill="white" opacity="0.9"/>
+          <rect x="15" y="18" width="6" height="8" rx="0.5" fill="#16A34A"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">Oakwood</span>
+        <span class="logo-subtitle">Residences</span>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="sidebar-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input type="text" placeholder="Search...." class="search-input">
+    </div>
+
+    <!-- Main Nav -->
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        <li>
+          <button class="nav-item" data-id="dashboard" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="1" y="1" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="1" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="11.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="11.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-id="residents" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M1 17c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="14.5" cy="7" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M15 12c2.5 0 4.5 1.25 4.5 3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="nav-label">Residents</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-id="properties" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2.5 18V7.5L10 2l7.5 5.5V18H2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="7.5" y="11" width="5" height="7" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="nav-label">Properties</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-id="finances" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 5v10M12.5 7.5c0-1-1.12-1.5-2.5-1.5s-2.5.5-2.5 1.75S8.625 9.5 10 9.75c1.375.25 2.5.75 2.5 2s-1.12 1.75-2.5 1.75-2.5-.5-2.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="nav-label">Finances</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-id="maintenance" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2.5a5 5 0 00-6.36 6.36L2 12l1.5 1.5 1 1L6 16l3.14-3.14a5 5 0 006.36-6.36l-2.75 2.75L11 11.5 8.5 9l2.25-1.75L13.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="nav-label">Maintenance</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item active" data-id="issues" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L1.5 17h17L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.5" r="0.75" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Issues</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-id="communication" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 4h14a1 1 0 011 1v8a1 1 0 01-1 1H6l-3 3V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 8.5h7M6.5 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="nav-label">Communication</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-id="reports" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14V10M10 14V6M14.5 14V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="nav-label">Reports</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-id="staff" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 18c0-3.59 3.36-6.5 7.5-6.5s7.5 2.91 7.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="nav-label">Staff</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Divider -->
+    <div class="sidebar-divider"></div>
+
+    <!-- Bottom Nav -->
+    <div class="sidebar-bottom">
+      <ul class="nav-list">
+        <li>
+          <button class="nav-item" data-id="settings" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2M10 16.5v2M18.5 10h-2M3.5 10h-2M16 4l-1.4 1.4M5.4 14.6L4 16M16 16l-1.4-1.4M5.4 5.4L4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-id="help" onclick="setActive(this)">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 7.5a2.5 2.5 0 014.5 1.5c0 1.5-2 2-2 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.75" r="0.75" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Help & Support</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Profile -->
+    <div class="sidebar-profile">
+      <div class="profile-avatar"><span>JD</span></div>
+      <div class="profile-info">
+        <span class="profile-name">John Davis</span>
+        <span class="profile-role">Property Manager</span>
+      </div>
+      <button class="profile-menu-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="3" r="1.25" fill="currentColor"/><circle cx="8" cy="8" r="1.25" fill="currentColor"/><circle cx="8" cy="13" r="1.25" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <h1>Oakwood Residences Dashboard</h1>
+    <p>Select a menu item from the sidebar to navigate. The "Issues" tab is currently active.</p>
+  </div>
+
+  <script>
+    function setActive(el) {
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
